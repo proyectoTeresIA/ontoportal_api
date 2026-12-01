@@ -13,6 +13,9 @@ class HomeController < ApplicationController
       expires 3600, :public
       last_modified @@root_last_modified ||= Time.now.httpdate
       routes = routes_list
+      public_api_url = ENV["EXTERNAL_API_URL"].to_s.strip
+      public_api_url = LinkedData.settings.rest_url_prefix if public_api_url.empty?
+      public_api_url = public_api_url.sub(%r{/+\z}, "")
       routes_hash = {}
       context = {}
       routes.each do |route|
@@ -25,7 +28,7 @@ class HomeController < ApplicationController
           class_name = original_type_uri.split('/').last
           context[route_no_slash] = "#{id_url_prefix}metadata/#{class_name}"
         end
-        routes_hash[route_no_slash] = LinkedData.settings.rest_url_prefix+route_no_slash
+        routes_hash[route_no_slash] = "#{public_api_url}/#{route_no_slash}"
       end
       routes_hash["@context"] = context
       reply ({links: routes_hash})
