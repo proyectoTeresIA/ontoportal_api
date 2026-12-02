@@ -39,9 +39,21 @@ class HomeController < ApplicationController
       haml "documentation/documentation".to_sym, :layout => "documentation/layout".to_sym
     end
 
+    get "metadata/" do
+      @metadata_all = metadata_all.sort_by { |cls, _| cls.name }
+      haml "documentation/documentation".to_sym, :layout => "documentation/layout".to_sym
+    end
+
     get "metadata/:class" do
-      @metadata = metadata(params["class"])
-      haml "documentation/metadata".to_sym, :layout => "documentation/layout".to_sym
+      term = params["class"]
+      @metadata = metadata_all.values.find { |entry| entry[:uri].to_s.split("/").last == term }
+      if @metadata
+        haml "documentation/metadata".to_sym, :layout => "documentation/layout".to_sym
+      else
+        models = metadata_all.values.select { |entry| entry[:attributes].key?(term.to_sym) }
+        error 404, "Unknown metadata term" if models.empty?
+        reply({ term: term, resources: models.map { |entry| entry[:uri].to_s }.sort })
+      end
     end
 
     def resource_collection_link(cls)
@@ -74,14 +86,6 @@ class HomeController < ApplicationController
       else
         "Resource collection: <a href='#{resource_path}'>#{resource_path}</a>"
       end
-    end
-
-    def metadata(cls)
-      unless cls.is_a?(Class)
-        cls = cls.singularize
-        cls = LinkedData::Models.const_get(cls)
-      end
-      metadata_all[cls]
     end
 
     def sample_objects
