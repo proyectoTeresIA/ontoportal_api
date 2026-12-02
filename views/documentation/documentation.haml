@@ -137,6 +137,11 @@
               example:
               %a{href: documentation_url("/search?q=melanoma")} /search?q=melanoma
           %li
+            By default, search returns ontology classes. To search written forms across OntoLex vocabularies, use
+            %a{href: documentation_url("/search?q=agua&resource_type=form")} /search?q=agua&resource_type=form
+            For entries in one dictionary, use
+            %a{href: documentation_url("/ontologies/DEI_RAING/lexical_entries?q=agua")} /ontologies/DEI_RAING/lexical_entries?q=agua
+          %li
             Parameters
             %ul
               %li ontologies={ontology_id1,ontology_id2,ontology_id3}
