@@ -1,6 +1,6 @@
 -routes = routes_by_class[@metadata[:cls]]
 -return "" if routes.nil? || routes.empty?
-%h3.text-success{id: @metadata[:cls].name.split("::").last}= @metadata[:uri]
+%h3.text-success{id: @metadata[:cls].name.split("::").last}= documentation_url(@metadata[:uri])
 %div.resource
   %div.collection_link
     =resource_collection_link(@metadata[:cls])
@@ -27,7 +27,7 @@
       %th <abbr title="Some attributes contain a link to another resource. This is indicated by the `type` column.">Type</abbr>
     -attr_rows = []
     -@metadata[:attributes].each do |attr, values|
-      -attr_rows << [attr.to_s, values[:shows_default], values[:unique], values[:required], values[:list], values[:type].to_s + "&nbsp;"]
+      -attr_rows << [attr.to_s, values[:shows_default], values[:unique], values[:required], values[:list], documentation_url(values[:type]) + "&nbsp;"]
     / Sort to surface the 'true' values, but the fields are mangled badly here :(
     -attr_rows.sort! {|a,b| b[1].to_s.gsub("&nbsp;", "") <=> a[1].to_s.gsub("&nbsp;", "")}
     -attr_rows.each do |row|
@@ -50,4 +50,4 @@
         %tr
           %td= link
           %td
-            %a{href: uri}= uri
+            %a{href: documentation_url(uri)}= documentation_url(uri)

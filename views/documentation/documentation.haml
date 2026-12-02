@@ -135,7 +135,7 @@
               <span class="label label-info">GET</span> <span class="label label-info">POST</span> <code>/search?q={search query}</code>
             %li
               example:
-              %a{href: "/search?q=melanoma"} /search?q=melanoma
+              %a{href: documentation_url("/search?q=melanoma")} /search?q=melanoma
           %li
             Parameters
             %ul
@@ -163,7 +163,7 @@
             %ul
               %li
                 example:
-                %a{href: "/search?q=melanoma&ontology=NCIT&subtree_root_id=http%3a%2f%2fncicb.nci.nih.gov%2fxml%2fowl%2fEVS%2fThesaurus.owl%23C3224"} /search?q=melanoma&ontology=NCIT&subtree_root_id=http%3a%2f%2fncicb.nci.nih.gov%2fxml%2fowl%2fEVS%2fThesaurus.owl%23C3224
+                %a{href: documentation_url("/search?q=melanoma&ontology=NCIT&subtree_root_id=http%3a%2f%2fncicb.nci.nih.gov%2fxml%2fowl%2fEVS%2fThesaurus.owl%23C3224")} /search?q=melanoma&ontology=NCIT&subtree_root_id=http%3a%2f%2fncicb.nci.nih.gov%2fxml%2fowl%2fEVS%2fThesaurus.owl%23C3224
             %li
               Parameters
               %ul
@@ -180,7 +180,7 @@
             %ul
               %li
                 example:
-                %a{href: "/search?q=melanoma&ontologies=NCIT,GO&roots_only=true"} /search?q=melanoma&ontology=NCIT,GO&roots_only=true
+                %a{href: documentation_url("/search?q=melanoma&ontologies=NCIT,GO&roots_only=true")} /search?q=melanoma&ontology=NCIT,GO&roots_only=true
             %li
               Parameters
               %ul
@@ -198,7 +198,7 @@
               <span class="label label-info">GET</span> <span class="label label-info">POST</span> <code>/property_search?q={search query}</code>
             %li
               example:
-              %a{href: "/property_search?q=has dimension"} /property_search?q=has dimension
+              %a{href: documentation_url("/property_search?q=has dimension")} /property_search?q=has dimension
           %li
             Parameters
             %ul
@@ -223,7 +223,7 @@
               <span class="label label-info">GET</span> <span class="label label-info">POST</span> <code>/annotator?text={input text}</code>
             %li
               example:
-              %a{href: "/annotator?text=Melanoma+is+a+malignant+tumor+of+melanocytes+which+are+found+predominantly+in+skin+but+also+in+the+bowel+and+the+eye."} /annotator?text=Melanoma+is+a+malignant+tumor+of+melanocytes+which+are+found+predominantly+in+skin+but+also+in+the+bowel+and+the+eye.
+              %a{href: documentation_url("/annotator?text=Melanoma+is+a+malignant+tumor+of+melanocytes+which+are+found+predominantly+in+skin+but+also+in+the+bowel+and+the+eye.")} /annotator?text=Melanoma+is+a+malignant+tumor+of+melanocytes+which+are+found+predominantly+in+skin+but+also+in+the+bowel+and+the+eye.
           %li
             Parameters
             %ul
@@ -262,7 +262,7 @@
               <span class="label label-info">GET</span> <span class="label label-info">POST</span> <code>/recommender?input={input text or keywords}</code>
             %li
               example: suggest ontologies for the text "Melanoma is a malignant tumor of melanocytes which are found predominantly in skin but also in the bowel and the eye":
-              %a{href: "/recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye"} /recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye
+              %a{href: documentation_url("/recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye")} /recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye
           %li
             Parameters
             %ul
@@ -278,13 +278,13 @@
             Additional examples
             %ul
               %li Suggest ontologies for the <u>keywords</u> "leukocyte, phagocyte, motile cell, metabolising cell, dendritic cell, pipette":
-              %a{href: "/recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2"} /recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2
+              %a{href: documentation_url("/recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2")} /recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2
               %li Suggest ontologies for the <u>keywords</u> "leukocyte, phagocyte, motile cell, metabolising cell, dendritic cell, pipette", <u>limited to the ontologies UBERON, CL, NCIT and EFO</u>:
-              %a{href: "/recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&ontologies=UBERON,CL,NCIT,EFO"} /recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&ontologies=UBERON,CL,NCIT,EFO
+              %a{href: documentation_url("/recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&ontologies=UBERON,CL,NCIT,EFO")} /recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&ontologies=UBERON,CL,NCIT,EFO
               %li Suggest <u>ontology sets</u> for the <u>keywords</u> "leukocyte, phagocyte, motile cell, metabolising cell, dendritic cell, pipette":
-              %a{href: "/recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&output_type=2"} /recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&output_type=2
+              %a{href: documentation_url("/recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&output_type=2")} /recommender?input=leukocyte,phagocyte,motile%20cell,metabolising%20cell,dendritic%20cell,%20pipette&input_type=2&output_type=2
               %li Suggest ontologies for the text "Melanoma is a malignant tumor of melanocytes which are found predominantly in skin but also in the bowel and the eye", <u>limiting the evaluation to ontology coverage</u> (the weights for the other criteria -acceptance, detail and specialization- will be set to 0):
-              %a{href: "/recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye&wa=0&wd=0&ws=0"} /recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye&wa=0&wd=0&ws=0
+              %a{href: documentation_url("/recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye&wa=0&wd=0&ws=0")} /recommender?input=Melanoma%20is%20a%20malignant%20tumor%20of%20melanocytes%20which%20are%20found%20predominantly%20in%20skin%20but%20also%20in%20the%20bowel%20and%20the%20eye&wa=0&wd=0&ws=0
 
       %h2#nav_batch Batch Endpoints
 
@@ -361,7 +361,7 @@
               <span class="label label-info">GET</span> <code>/analytics</code>
             %li
               example:
-              %a{href: "/analytics"} /analytics
+              %a{href: documentation_url("/analytics")} /analytics
 
 
           %li Get analytics data for a given month/year
@@ -370,7 +370,7 @@
               <span class="label label-info">GET</span> <code>/analytics?month={month number}&year={year}</code>
             %li
               example:
-              %a{href: "/analytics?month=4&year=2014"} /analytics?month=4&year=2014
+              %a{href: documentation_url("/analytics?month=4&year=2014")} /analytics?month=4&year=2014
           %li
             Parameters
             %ul
@@ -388,7 +388,7 @@
               <span class="label label-info">GET</span> <code>/ontologies/{acronym}/analytics</code>
             %li
               example:
-              %a{href: "/ontologies/NCIT/analytics"} /ontologies/NCIT/analytics
+              %a{href: documentation_url("/ontologies/NCIT/analytics")} /ontologies/NCIT/analytics
 
       %h2#nav_resource_endpoints Resource Endpoints
 
@@ -431,7 +431,7 @@
       %ol
         -@metadata_all.each do |cls|
           %li
-            %a{href: "#" + cls[1][:cls].name.split("::").last}= cls[1][:uri]
+            %a{href: "#" + cls[1][:cls].name.split("::").last}= documentation_url(cls[1][:uri])
 
       -@metadata_all.each do |cls, type|
         -@metadata = type

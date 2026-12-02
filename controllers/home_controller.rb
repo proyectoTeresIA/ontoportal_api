@@ -13,9 +13,7 @@ class HomeController < ApplicationController
       expires 3600, :public
       last_modified @@root_last_modified ||= Time.now.httpdate
       routes = routes_list
-      public_api_url = ENV["EXTERNAL_API_URL"].to_s.strip
-      public_api_url = LinkedData.settings.rest_url_prefix if public_api_url.empty?
-      public_api_url = public_api_url.sub(%r{/+\z}, "")
+      public_api_url = documentation_url('/').chomp('/')
       routes_hash = {}
       context = {}
       routes.each do |route|
@@ -25,7 +23,7 @@ class HomeController < ApplicationController
           id_url_prefix = LinkedData.settings.id_url_prefix || LinkedData.settings.rest_url_prefix || 'http://localhost:9393/'
           
           original_type_uri = route_to_class_map[route].type_uri.to_s
-          class_name = original_type_uri.split('/').last
+          class_name = original_type_uri.split(%r{[/#]}).last
           context[route_no_slash] = "#{id_url_prefix}metadata/#{class_name}"
         end
         routes_hash[route_no_slash] = "#{public_api_url}/#{route_no_slash}"
@@ -39,14 +37,16 @@ class HomeController < ApplicationController
       haml "documentation/documentation".to_sym, :layout => "documentation/layout".to_sym
     end
 
-    get "metadata/" do
-      @metadata_all = metadata_all.sort_by { |cls, _| cls.name }
-      haml "documentation/documentation".to_sym, :layout => "documentation/layout".to_sym
+    ["metadata", "metadata/"].each do |path|
+      get path do
+        classes = metadata_all.values.map { |entry| entry[:uri].to_s.split(%r{[/#]}).last }.uniq.sort
+        reply(classes.to_h { |name| [name, documentation_url("/metadata/#{name}")] })
+      end
     end
 
     get "metadata/:class" do
       term = params["class"]
-      @metadata = metadata_all.values.find { |entry| entry[:uri].to_s.split("/").last == term }
+      @metadata = metadata_all.values.find { |entry| entry[:uri].to_s.split(%r{[/#]}).last == term }
       if @metadata
         haml "documentation/metadata".to_sym, :layout => "documentation/layout".to_sym
       else
@@ -54,6 +54,19 @@ class HomeController < ApplicationController
         error 404, "Unknown metadata term" if models.empty?
         reply({ term: term, resources: models.map { |entry| entry[:uri].to_s }.sort })
       end
+    end
+
+    def documentation_url(uri)
+      url = uri.to_s
+      base = ENV["EXTERNAL_API_URL"].to_s.strip
+      base = LinkedData.settings.rest_url_prefix if base.empty?
+      base = base.sub(%r{/+\z}, "")
+      return base + url if url.start_with?("/") && !url.start_with?("//")
+      [LinkedData.settings.id_url_prefix, LinkedData.settings.rest_url_prefix].compact.each do |prefix|
+        prefix = prefix.chomp("/") + "/"
+        return base + "/" + url.delete_prefix(prefix) if url.start_with?(prefix)
+      end
+      url
     end
 
     def resource_collection_link(cls)
@@ -65,26 +78,26 @@ class HomeController < ApplicationController
       case
       when resource == "Class"
         "Example: "\
-        "<a href='/ontologies/SNOMEDCT/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FSNOMEDCT%2F410607006'>"\
+        "<a href='#{documentation_url("/ontologies/SNOMEDCT/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FSNOMEDCT%2F410607006")}'>"\
         "/ontologies/SNOMEDCT/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FSNOMEDCT%2F410607006</a>"
       when resource == "Instance"
         "Example: "\
-        "<a href='/ontologies/CTX/classes/http%3A%2F%2Fwww.owl-ontologies.com%2FOntologyXCT.owl%23Eyelid/instances'>"\
+        "<a href='#{documentation_url("/ontologies/CTX/classes/http%3A%2F%2Fwww.owl-ontologies.com%2FOntologyXCT.owl%23Eyelid/instances")}'>"\
         "/ontologies/CTX/classes/http%3A%2F%2Fwww.owl-ontologies.com%2FOntologyXCT.owl%23Eyelid/instances</a>"
       when resource == "Mapping"
         "Example: "\
-        "<a href='/ontologies/SNOMEDCT/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FSNOMEDCT%2F410607006/mappings'>"\
+        "<a href='#{documentation_url("/ontologies/SNOMEDCT/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FSNOMEDCT%2F410607006/mappings")}'>"\
         "/ontologies/SNOMEDCT/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FSNOMEDCT%2F410607006/mappings</a>"
       when resource == "Note"
-        "Example: <a href='/ontologies/NCIT/notes'>/ontologies/NCIT/notes</a>"
+        "Example: <a href='#{documentation_url("/ontologies/NCIT/notes")}'>/ontologies/NCIT/notes</a>"
       when resource == "OntologySubmission"
         "Example: "\
-        "<a href='/ontologies/NCIT/submissions?display=submissionId,version'>"\
+        "<a href='#{documentation_url("/ontologies/NCIT/submissions?display=submissionId,version")}'>"\
         "/ontologies/NCIT/submissions?display=submissionId,version</a>"
       when (routes_list().include? resource_path) == false
         "Example: coming soon"
       else
-        "Resource collection: <a href='#{resource_path}'>#{resource_path}</a>"
+        "Resource collection: <a href='#{documentation_url(resource_path)}'>#{resource_path}</a>"
       end
     end
 
