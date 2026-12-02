@@ -32,6 +32,22 @@ class TestUsersController < TestCase
     _delete_user(@@username)
   end
 
+  def test_public_user_ids_in_browser_and_json_responses
+    previous_url = ENV['EXTERNAL_API_URL']
+    public_url = 'https://portal.example.test/metabuscador/api'
+    ENV['EXTERNAL_API_URL'] = public_url
+
+    ['application/json', 'text/html'].each do |accept|
+      get '/users', {search: 'fred'}, {'HTTP_ACCEPT' => accept}
+      assert last_response.ok?
+      assert_equal accept, last_response.content_type.split(';').first
+      assert_includes last_response.body, "#{public_url}/users/fred"
+      refute_includes last_response.body, "#{LinkedData.settings.id_url_prefix}users/fred"
+    end
+  ensure
+    ENV['EXTERNAL_API_URL'] = previous_url
+  end
+
   def test_all_users
     get '/users'
     assert last_response.ok?

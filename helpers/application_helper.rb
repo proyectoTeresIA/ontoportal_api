@@ -140,39 +140,7 @@ module Sinatra
         # Check for custom ontologies set by user
         obj = filter_for_user_onts(obj)
 
-        result = LinkedData::Serializer.build_response(@env, status: status, ld_object: obj)
-        publish_json_urls(result)
-      end
-
-      # Translate resource IRIs only in the outgoing JSON representation.
-      def publish_json_urls(result)
-        _, headers, body = result
-        external = ENV["EXTERNAL_API_URL"].to_s.strip
-        return result if external.empty? || !headers["Content-Type"].to_s.start_with?("application/json;")
-
-        prefixes = [LinkedData.settings.rest_url_prefix, LinkedData.settings.id_url_prefix]
-        public_prefix = external.sub(%r{/+\z}, "") + "/"
-        internal = prefixes.compact.reject(&:empty?).map { |url| url.sub(%r{/+\z}, "") + "/" }.uniq - [public_prefix]
-        return result unless internal.any? { |prefix| body.first.include?(prefix) }
-
-        json = MultiJson.load(body.first)
-        body[0] = MultiJson.dump(public_resource_value(json, internal, public_prefix))
-        headers["Content-Length"] = body.first.bytesize.to_s
-        result
-      end
-
-      def public_resource_value(value, internal, public_prefix)
-        case value
-        when Hash
-          value.transform_values! { |item| public_resource_value(item, internal, public_prefix) }
-        when Array
-          value.map! { |item| public_resource_value(item, internal, public_prefix) }
-        when String
-          prefix = internal.find { |base| value.start_with?(base) }
-          prefix && !value.match?(/\s/) ? public_prefix + value.delete_prefix(prefix) : value
-        else
-          value
-        end
+        LinkedData::Serializer.build_response(@env, status: status, ld_object: obj)
       end
 
       ##
