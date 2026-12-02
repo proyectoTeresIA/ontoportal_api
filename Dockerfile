@@ -3,7 +3,9 @@ ARG DISTRO_NAME=bullseye
 
 FROM ruby:$RUBY_VERSION-$DISTRO_NAME
 
-RUN apt-get update -yqq && apt-get install -yqq --no-install-recommends \
+# Bullseye's Java 11 security packages are served by the signed Debian archive.
+RUN sed -i 's|http://deb.debian.org/debian-security|https://archive.debian.org/debian-security|g' /etc/apt/sources.list && \
+  apt-get -o Acquire::Retries=3 update && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
   git \
   build-essential \
   openjdk-11-jre-headless \
